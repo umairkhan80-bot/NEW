@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silent Feelings</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #001d3d, #000814);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e5e5e5;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Floating light effect */
+body::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(77,166,255,0.15);
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: float 8s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translate(-40px, -40px); }
+    to { transform: translate(40px, 40px); }
+}
+
+.box {
+    position: relative;
+    background: rgba(0,0,0,0.72);
+    padding: 26px;
+    border-radius: 20px;
+    width: 92%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 98, 255, 0.35);
+    animation: fadeIn 1.2s ease;
+    z-index: 1;
+}
+
+/* Text Styles */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+h1 { color: #6cb4ff; font-size: 22px; margin-bottom: 12px; letter-spacing: 0.5px; }
+h2 { color: #8fc8ff; font-size: 26px; margin-top: 25px; animation: glow 2.5s infinite alternate; }
+
+@keyframes glow {
+    from { text-shadow: 0 0 8px rgba(140,200,255,0.3); }
+    to   { text-shadow: 0 0 18px rgba(140,200,255,0.8); }
+}
+
+p {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #d9d9d9;
+    margin-top: 14px;
+    animation: textFade 1.2s ease;
+}
+
+@keyframes textFade {
+    from {opacity:0; transform: translateY(15px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+button {
+    background: linear-gradient(135deg, #003566, #001845);
+    color: #eaf3ff;
+    border: none;
+    padding: 11px 26px;
+    border-radius: 22px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 22px;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(0, 98, 255, 0.6);
+}
+
+button:hover { transform: scale(1.06); background: #003f88; }
+
+/* Text input styling */
+#dob {
+    width: 80%;
+    border-radius: 15px;
+    padding: 10px;
+    margin: 18px 0 14px 0;
+    border: 1px solid #3a6ea5;
+    font-size: 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.5);
+    color: #e5e5e5;
+    transition: 0.2s;
+}
+
+#dob:focus {
+    border-color: #6cb4ff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(108,180,255,0.4);
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.age-display {
+    margin-top: 12px;
+    color: #8fc8ff;
+    font-weight: 500;
+}
+
+video { width: 100%; border-radius: 14px; margin-top: 16px; }
+
+.hidden { display: none; }
+.fadeOut { animation: fadeOut 0.8s forwards; }
+.fadeIn { animation: fadeIn 1s forwards; }
+
+@keyframes fadeIn {
+    from {opacity:0; transform: scale(0.96);}
+    to {opacity:1; transform: scale(1);}
+}
+
+@keyframes fadeOut {
+    from {opacity:1;}
+    to {opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ONLINE BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://www.chosic.com/wp-content/uploads/2021/06/Beautiful-Background-Music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+
+    <!-- DOB LOGIN SECTION -->
+    <div id="loginSection">
+        <h1>Hey Rukhi 🌙</h1>
+        <p>
+            Yeh chhota sa page sirf tumhare liye hai.<br>
+            Date of Birth enter karo (format: <b>dd/mm/yyyy</b>) aur age dekho: <br>
+            yeh page sirp Rukhi ki date of birth se kholta hai kyunke yeh just Rukhi ke liye hai
+        </p>
+
+        <input type="text" id="dob" placeholder="dd/mm/yyyy">
+        <p class="age-display" id="ageDisplay"></p>
+        <button onclick="checkDOB()">Log In</button>
+        <p class="error" id="errorMsg"></p>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="step1" class="hidden">
+        <h1>Assalam-o-Alaikum 🌙</h1>
+        <p>
+            Umeed hain ke Ap khairyat se hongi, <br>
+            Yeh alfaaz kisi shikayat ke liye nahi,<br>
+            sirf ek dua ke liye hain.<br><br>
+            Jahan bhi ho,<br>
+            khush raho aur mehfooz raho.
+        </p>
+        <button onclick="goTo(1,2)">Aagey dekho</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="step2" class="hidden">
+        <p>
+            Kuch baatein mukammal nahi hoti,<br>
+            magar yaadein phir bhi<br>
+            dil ka hissa ban jaati hain.
+        </p>
+        <video controls>
+            <source src="Rukhi.mp4" type="video/mp4">
+        </video>
+        <button onclick="goTo(2,3)">Aakhri baat</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="step3" class="hidden">
+        <p>
+            Aaj bhi tumhari videos dekhta hoon,<br>
+            magar like ya comment nahi karta —<br>
+            kyun ke jazba se zyada<br>
+            tumhari boundaries ki izzat zaroori hai.<br><br>
+
+            Agar kabhi tumhein lage<br>
+            ke koi tumhari khamoshi ko bhi samajh sakta hai,<br>
+            to shayad us jagah par<br>
+            mera naam khud hi aa jaye.
+        </p>
+        <button onclick="goTo(3,4)">Aakhri dua</button>
+    </div>
+
+    <!-- PAGE 4 FINAL -->
+    <div id="step4" class="hidden">
+        <h2>Tum khush raho 🤍</h2>
+        <p>
+            Aur agar na bhi aaye,<br>
+            to bhi yeh dua hamesha rahegi.
+        </p>
+         <p style="margin-top: 18px; font-size:14px; color:#d9d9d9; line-height:1.6;">
+        Agar aapko ye thoda bhi bura laga ho<br>
+        to mai sincerely sorry hoon.<br>
+       Jst please inbox main sirf aik message bhej do 🤍
+    </p>
+    </div>
+
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+function startMusic() {
+    if(!musicStarted){
+        music.volume = 0.4;
+        music.play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+// DOB Check & age calculation
+function checkDOB() {
+    const dobInput = document.getElementById("dob").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+    const ageDisplay = document.getElementById("ageDisplay");
+
+    // Regex for dd/mm/yyyy
+    const dobPattern = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+    const match = dobInput.match(dobPattern);
+
+    if(match) {
+        const day = parseInt(match[1]);
+        const month = parseInt(match[2]) - 1; // months 0-11
+        const year = parseInt(match[3]);
+
+        const dobDate = new Date(year, month, day);
+        const today = new Date();
+
+        // Validate actual date
+        if(dobDate.getDate() !== day || dobDate.getMonth() !== month || dobDate.getFullYear() !== year) {
+            errorMsg.textContent = "Invalid date! Please check.";
+            ageDisplay.textContent = "";
+            return;
+        }
+
+        // Calculate age
+        let age = today.getFullYear() - year;
+        if(today.getMonth() < month || (today.getMonth() === month && today.getDate() < day)) {
+            age--;
+        }
+
+        errorMsg.textContent = "";
+        ageDisplay.textContent = `Your age is: ${age} years`;
+
+        // Only allow specific DOB for access
+        if(dobInput === "28/08/2005") {
+            document.getElementById("loginSection").classList.add("fadeOut");
+            setTimeout(() => {
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("step1").classList.remove("hidden");
+                document.getElementById("step1").classList.add("fadeIn");
+                startMusic();
+            }, 800);
+        } else {
+            errorMsg.textContent = "Incorrect date! Only authorized person can access.";
+        }
+
+    } else {
+        errorMsg.textContent = "Enter DOB in correct format: dd/mm/yyyy";
+        ageDisplay.textContent = "";
+    }
+}
+
+// Page transitions
+function goTo(from, to){
+    startMusic();
+    let a = document.getElementById("step"+from);
+    let b = document.getElementById("step"+to);
+    a.classList.add("fadeOut");
+    setTimeout(()=>{
+        a.classList.add("hidden");
+        b.classList.remove("hidden");
+        b.classList.add("fadeIn");
+    },800);
+}
+</script>
+
+</body>
+</html>
